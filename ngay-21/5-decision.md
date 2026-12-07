@@ -77,6 +77,10 @@ Lưu ý khi đọc kết quả:
 
 Bước tiếp theo của vòng Iterate: v3 xử lý nhóm 3 (không đoán điểm đi, không trích địa danh ngoài phạm vi) và A21; chạy lại cả 26 ca.
 
+## Độ nhạy của quyết định
+
+Quyết định Iterate nhạy với ground truth của A14: nếu đổi thành `from=Hà Nội`, `missing=time` thì v2 đạt 21/24 ca và `from` 22/24, kết quả chuyển sang Ship. Vì thay đổi chỉ xuất hiện sau khi thấy kết quả, ground truth được giữ nguyên và quyết định vẫn là Iterate; chi tiết ở [2-dataset-review.md](2-dataset-review.md).
+
 ## Dataset v1.1
 
 Thêm 2 ca vào cuối [2-dataset.csv](2-dataset.csv); không đưa vào bảng so v1 và v2 ở trên, dùng từ lần chạy sau:

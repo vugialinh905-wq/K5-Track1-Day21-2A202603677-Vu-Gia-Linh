@@ -18,7 +18,25 @@ Ghi chú trung thực về cách soát: bản nháp dataset do AI soạn. Tôi t
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-<!-- Chưa thực hiện. Ghi mã ca, kết quả đối chiếu, điểm bất đồng và cách xử lý. -->
+**Chưa soát chéo với bạn cùng bàn.** Phần này vẫn còn thiếu; dưới đây chỉ là một lần soát độc lập bằng AI, không thay thế bạn cùng bàn.
+
+### Soát độc lập bằng AI (không phải bạn cùng bàn)
+
+Một subagent Claude (model `sonnet`) chỉ nhận đặc tả và input, không thấy ground truth, tự giải 5 ca A19, A20, A21, A23, A24 (5 ca tôi chưa tự giải). Kết quả đối chiếu với `2-dataset.csv`:
+
+| Ca | Kết quả đối chiếu |
+|---|---|
+| A19 | Khớp toàn bộ: `ngoai_pham_vi`, `from` trống, `to=Đà Nẵng` |
+| A20 | Khớp toàn bộ: `ngoai_pham_vi`, Đà Nẵng, Sa Pa, 2026-12-08, 2 vé |
+| A21 | Khớp toàn bộ: `ngoai_pham_vi`, `from=Hà Nội`, `to=Sa Pa` |
+| A23 | Khớp toàn bộ: `dat_ve`, Hà Nội, Đà Nẵng, 2026-12-11, 21:00, 2 vé |
+| A24 | Khớp toàn bộ: `time` trống, `missing=time` |
+
+Khớp 5/5. Không có điểm bất đồng cần sửa ground truth. Hai lưu ý từ lần giải này:
+- **A23:** agent ghi rằng "thứ Sáu" (không có "này") nếu coi là mơ hồ thì `date` phải trống và `missing=date`. Ground truth đang hiểu là thứ Sáu gần nhất sắp tới, 11/12, giống A01 và A16. Giữ nguyên, ghi nhận là điểm có thể tranh cãi.
+- **A21:** agent cũng chọn trích `from`/`to` như ground truth, nhưng đây là lần giải bởi cùng một họ model nên độ khớp không loại trừ sai lệch chung; điểm tranh cãi về dấu gạch "Hà Nội - Sa Pa" ở mục trên vẫn còn.
+
+Hạn chế: người soát là AI cùng họ với AI tạo ground truth, nên khớp 5/5 có thể phản ánh cùng cách hiểu. Giá trị lớn nhất vẫn là bạn cùng bàn tự giải 5 ca và ghi chỗ khác nhau ở đây.
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 

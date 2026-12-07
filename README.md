@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Vu Gia Linh
+- Mã học viên: 2A202603677
+- Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
+- Công cụ và model dùng cho Chat App v1 và v2: subagent Claude, model `sonnet`, không dùng công cụ, chỉ nhận prompt và input (cùng cấu hình cho v1, v2 và Judge)
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: 6/24 ca đạt (25%), Judge trung bình 1,29, 4 lỗi nghiêm trọng (giờ ngoài lịch): chưa qua quality bar.
+- Kết quả v2: 20/24 ca đạt (83,3%), Judge trung bình 1,83, 0 lỗi nghiêm trọng, 14 ca cải thiện, 0 ca thụt lùi: gần qua ngưỡng nhưng `from` còn 87,5%.
+- Quyết định: **Iterate**. Theo luật commit trước khi chạy v1: chưa đủ Ship (20/24 < 21/24 và `from` < 90%), nhưng tốt lên (+14 ca) và không thêm lỗi nghiêm trọng, nên không Revert. Bước tiếp: v3 xử lý lỗi địa danh ngoài phạm vi và đoán điểm đi.
